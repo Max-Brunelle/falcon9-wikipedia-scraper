@@ -102,3 +102,7 @@ python AI/aiMostLaunches.py
 ```
 
 Output is written to the corresponding `.txt` file (e.g. `fastestTurnaround.txt`, `AI/aiFastestTurnaround.txt`).
+
+## Reflection
+
+This was a course assignment. The dual-pipeline structure was intentional: implementing each query both ways made the tradeoffs fully visible. The AI pipeline (ScrapeGraphAI + OpenAI) works, but for (semi) structured tabular data that BeautifulSoup handles deterministically in milliseconds, it adds latency, cost, and a dependency on an external API with no meaningful accuracy benefit. In fact the accuracy is worse with the AI pipeline than the deterministic BeuatifulSoup pipeline, due to the simple fact that the LLM is not deterministic in nature. The traditional pipeline is faster, cheaper, and easier to debug. That said, the exercise was useful, and shows when knowing when not to reach for an LLM is as important as knowing when to.
